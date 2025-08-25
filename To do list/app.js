@@ -1,65 +1,45 @@
-console.log("ndia");
 const input = document.querySelector(".input");
 const btn = document.querySelector(".button");
 const list = document.querySelector(".list");
 
+// This is the work
 
+btn.addEventListener("click", addToDo);
 
-btn.addEventListener("click" , addToDo);
+function addToDo(event) {
+  event.preventDefault();
 
+  const inputTaken = input.value;
 
+  const div = document.createElement("div");
 
-function addToDo(event){
+  const li = document.createElement("li");
+  li.innerText = inputTaken;
 
-    event.preventDefault();
+  const completeBtn = document.createElement("button");
+  completeBtn.innerText = "Complete";
+  completeBtn.classList.add("btnStyling1");
 
-    const inputTaken = input.value;
+  const deleteBtn = document.createElement("button");
+  deleteBtn.innerText = "Delete";
+  deleteBtn.classList.add("btnStyling1");
 
-    const div = document.createElement("div");
+  div.appendChild(li);
+  div.appendChild(completeBtn);
+  div.appendChild(deleteBtn);
 
-    const li = document.createElement("li");
-    li.innerText = inputTaken;
+  list.appendChild(div);
 
-    const completeBtn = document.createElement("button");
-    completeBtn.innerText = "Complete";
-    completeBtn.classList.add("btnStyling1");
-   
-
-    const deleteBtn = document.createElement("button");
-    deleteBtn.innerText = "Delete";
-    deleteBtn.classList.add("btnStyling1");
-
-
-    div.appendChild(li);
-    div.appendChild(completeBtn);
-    div.appendChild(deleteBtn);
-
-    list.appendChild(div);
-
-    input.value = "";
-   
+  input.value = "";
 }
 
-list.addEventListener("click" , completeAndDeleteBtn);
-function completeAndDeleteBtn(event)
-{
-    if(event.target.innerText === "Complete")
-    {
-      
-        event.target.parentElement.classList.toggle("style");
+list.addEventListener("click", completeAndDeleteBtn);
+function completeAndDeleteBtn(event) {
+  if (event.target.innerText === "Complete") {
+    event.target.parentElement.classList.toggle("style");
+  }
 
-    }
-
-
-    if(event.target.innerText === "Delete")
-    {
-      
-        event.target.parentElement.remove();
-
-    }
+  if (event.target.innerText === "Delete") {
+    event.target.parentElement.remove();
+  }
 }
-
-
-
-
-
